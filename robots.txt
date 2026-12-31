@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sgoren1.github.io/asena-tv/sitemap.xml
