@@ -83,6 +83,15 @@ main>.haut{padding-top:clamp(20px,4vw,52px)}
 .etapes li::before{content:counter(e);display:block;font-weight:800;font-size:64px;line-height:1;letter-spacing:-.04em;color:var(--rouge);margin-bottom:28px}
 .etapes p,.deux p{color:var(--doux);margin-top:10px;max-width:34em;overflow-wrap:break-word}
 .autre{color:var(--doux);margin-top:24px;max-width:44em}
+.droite small a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.avis{margin-top:56px;scroll-margin-top:32px}
+.avis h3{font-size:28px;letter-spacing:-.02em}
+.avis p{color:var(--doux);margin-top:12px;max-width:44em}
+.avis dl{margin:26px 0 24px;max-width:860px}
+.avis dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:4px 32px;padding:18px 0;border-top:1px solid var(--touche)}
+.avis dl div:last-child{border-bottom:1px solid var(--touche)}
+.avis dt{font-weight:800}
+.avis dd{margin:0;color:var(--doux)}
 .deux{display:grid;grid-template-columns:1fr 1fr;gap:48px 64px}
 .deux h2{font-size:clamp(25px,2.6vw,32px)}
 .chaines h2{max-width:18em}
@@ -126,6 +135,7 @@ footer p{max-width:46em}
   h1{font-size:clamp(34px,11.4vw,64px)}
   .droite,.etapes,.deux{grid-template-columns:minmax(0,1fr)}
   .droite small{grid-column:1}
+  .avis dl div{grid-template-columns:minmax(0,1fr)}
   .bouton{display:block;margin-top:22px}
   .cote{gap:20px}.telecommande{width:172px;padding:8px 8px 18px;border-radius:40px}
   .cote h2{font-size:22px}.cote p{font-size:16px}
