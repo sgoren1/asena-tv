@@ -8,6 +8,9 @@ const icones = [
 let vue = 'accueil', tuile = 0, ligne = 0
 const el = (nom, classe, texte) => { const e = document.createElement(nom); if (classe) e.className = classe; if (texte != null) e.textContent = texte; return e }
 
+// replaceChildren manque aux navigateurs de télé anciens.
+const remplit = (...quoi) => { ecran.textContent = ''; ecran.append(...quoi) }
+
 function dessine() {
   const maintenant = new Date(), l = D.listes[tuile], logo = el('div', 'logo', 'Asena TV'), loup = el('img')
   loup.src = D.racine + 'loup-clair.svg'; loup.alt = ''; loup.width = 480; loup.height = 466; logo.append(loup)
@@ -15,17 +18,17 @@ function dessine() {
     const tuiles = el('div', 'tuiles')
     D.tuiles.forEach((nom, i) => { const t = el('div', i === tuile ? 'on' : ''); t.innerHTML = `<svg viewBox="0 0 24 24">${icones[i]}</svg>`; t.append(el('span', '', nom)); tuiles.append(t) })
     const date = maintenant.toLocaleDateString(document.documentElement.lang, { weekday: 'long', day: 'numeric', month: 'long' })
-    ecran.replaceChildren(el('div', 'heure', maintenant.toTimeString().slice(0, 5)), el('div', 'date', date[0].toLocaleUpperCase(document.documentElement.lang) + date.slice(1)), logo, tuiles)
+    remplit(el('div', 'heure', maintenant.toTimeString().slice(0, 5)), el('div', 'date', date[0].toLocaleUpperCase(document.documentElement.lang) + date.slice(1)), logo, tuiles)
   } else if (vue === 'liste') {
     const liste = el('div', 'liste'), debut = Math.max(0, Math.min(ligne - 3, l.length - 6))
     l.slice(debut, debut + 6).forEach((nom, i) => { const r = el('div', debut + i === ligne ? 'on' : ''); if (tuile === 0) r.append(el('i', '', debut + i + 1)); r.append(el('span', '', nom)); liste.append(r) })
-    ecran.replaceChildren(liste)
+    remplit(liste)
   } else {
     const bas = el('div', 'bas'), nom = el('strong')
     if (tuile === 0) nom.append(el('i', '', ligne + 1))
     nom.append(el('span', '', l[ligne])); bas.append(nom)
     if (tuile > 0) bas.append(el('u')); else bas.append(el('em', '', `▲▼ ${D.kanal}   OK ${D.liste}`))
-    ecran.replaceChildren(logo, bas)
+    remplit(logo, bas)
   }
 }
 

@@ -42,7 +42,7 @@
 
   // --- YouTube : son lecteur dit tout de suite si la vidéo est lisible ici, sans la lancer ---
   let api
-  const charge = () => api ??= limite(new Promise(ok => {
+  const charge = () => api = api || limite(new Promise(ok => {
     window.onYouTubeIframeAPIReady = () => ok(true)
     const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = () => ok(false); document.head.append(s)
   }), 12000, false)
@@ -56,7 +56,7 @@
     cache.append(f)
     return limite(new Promise(ok => new YT.Player(f, { events: {
       onError: () => ok(false),
-      onReady: async e => { await attends(200); const d = e.target.getVideoData?.() || {}; ok(d.isPlayable !== false) }
+      onReady: async e => { await attends(200); const d = (e.target.getVideoData && e.target.getVideoData()) || {}; ok(d.isPlayable !== false) }
     } })), 12000, null).finally(() => f.remove())
   }
   async function youtube(s) {
@@ -84,7 +84,7 @@
   }
   bouton.addEventListener('click', async () => {
     bouton.disabled = true; barre.hidden = false; filtre.hidden = true; document.body.classList.remove('filtre'); filtre.setAttribute('aria-pressed', false)
-    cases.forEach(c => { delete c.dataset.e; c.querySelector('i')?.remove() })
+    cases.forEach(c => { delete c.dataset.e; const i = c.querySelector('i'); if (i) i.remove() })
     resume(false)
     let sources
     try { sources = await (await fetch(D.racine + 'test.json', { cache: 'no-cache' })).json() } catch { etat.textContent = T.erreur; barre.hidden = true; bouton.disabled = false; return }
