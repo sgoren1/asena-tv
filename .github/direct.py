@@ -1,6 +1,6 @@
 """Retrouve le direct du moment des chaînes YouTube, pour le test des chaînes du site.
 Usage : python3 direct.py test.json     Lancé chaque jour par GitHub dans le dépôt du site (direct.yml)."""
-import concurrent.futures, json, pathlib, re, sys, urllib.parse, urllib.request
+import concurrent.futures, json, os, pathlib, re, sys, urllib.parse, urllib.request
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36",
            "Cookie": "SOCS=CAI", "Accept-Language": "tr"}
@@ -26,11 +26,16 @@ if __name__ == "__main__":
     file = pathlib.Path(sys.argv[1])
     data = json.loads(file.read_text())
     sources = [s for list_ in data.values() for s in list_ if "r" in s]
-    with concurrent.futures.ThreadPoolExecutor(12) as pool:
-        found = list(pool.map(lambda s: live(s["r"]), sources))
+    # 90 secondes en tout : YouTube traîne parfois, et la publication du site n'attend pas après lui.
+    pool = concurrent.futures.ThreadPoolExecutor(16)
+    jobs = [pool.submit(live, s["r"]) for s in sources]
+    concurrent.futures.wait(jobs, timeout=90)
+    found = [j.result() if j.done() else (None, None) for j in jobs]
     for s, (video, owner) in zip(sources, found):
-        # Pas trouvé : on garde ce qu'on savait, YouTube a pu refuser de répondre.
+        # Pas trouvé : on garde ce qu'on savait, YouTube a pu refuser de répondre ou traîner.
         if video: s["v"] = video
         if owner: s["c"] = owner
     file.write_text("{\n" + ",\n".join(json.dumps(k) + ": " + json.dumps(v, ensure_ascii=False) for k, v in data.items()) + "\n}\n")
-    print(sum(v is not None for v, _ in found), "directs trouvés sur", len(sources))
+    print(sum(v is not None for v, _ in found), "directs trouvés sur", len(sources), flush=True)
+    # Sans attendre les demandes encore en cours.
+    os._exit(0)
