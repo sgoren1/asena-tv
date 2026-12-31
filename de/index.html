@@ -19,6 +19,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E0F12">
 <meta name="color-scheme" content="dark">
+<!-- Télés sans Android (LG, Samsung, Hisense) : l'app ne peut pas s'y installer, autant le dire tout de suite. -->
+<script>if (/Web0S|webOS|NetCast|Tizen|VIDAA/i.test(navigator.userAgent)) document.documentElement.className = 'sans-android'</script>
 <link rel="icon" href="../icone.svg" type="image/svg+xml">
 <link rel="preload" href="../figtree-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
@@ -33,9 +35,18 @@
   <section class="page haut">
     <h1>Türkisches Fernsehen, eine Fernbedienung.</h1>
     <div class="droite">
-      <p>191 türkische Sender, 254 Filme und 86 Serien. Dazu 124 Sender auf Französisch, Deutsch und Englisch. Große Schrift, einfache Tasten. Kostenlos, ohne Konto.</p>
-      <a class="bouton" id="dl" href="../asena-tv-2.4.2.apk" download data-goatcounter-click="telechargement" data-goatcounter-title="Téléchargement de l'app">Herunterladen</a>
-      <small>Version 2.4.2, 7 MB. Für Android TV und Google TV.<br><a href="#uyari">Warum zeigt Android eine Warnung?</a></small>
+      <div>
+        <p>191 türkische Sender, 254 Filme und 86 Serien. Dazu 124 Sender auf Französisch, Deutsch und Englisch. Große Schrift, einfache Tasten. Kostenlos, ohne Konto.</p>
+        <p class="ou"><b>Läuft auf Android TV, Google TV und Android-Handys.</b> Ein LG- oder Samsung-Fernseher braucht zusätzlich eine Google-TV-Box.</p>
+      </div>
+      <div class="prendre">
+      <a class="bouton" id="dl" href="../asena-tv-2.4.3.apk" download data-goatcounter-click="telechargement" data-goatcounter-title="Téléchargement de l'app">Herunterladen</a>
+      <small>Version 2.4.3, 7 MB<br><a href="#uyari">Warum zeigt Android eine Warnung?</a></small>
+      </div>
+      <div class="pas-ici">
+        <h2>Auf diesem Fernseher nicht möglich</h2>
+        <p>LG- und Samsung-Fernseher haben kein Android. Stecken Sie eine Google-TV-Box oder einen Stick in einen HDMI-Anschluss und öffnen Sie diese Seite darauf. Ein USB-Stick hilft nicht.</p>
+      </div>
     </div>
   </section>
 

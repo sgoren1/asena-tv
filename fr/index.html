@@ -19,6 +19,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E0F12">
 <meta name="color-scheme" content="dark">
+<!-- Télés sans Android (LG, Samsung, Hisense) : l'app ne peut pas s'y installer, autant le dire tout de suite. -->
+<script>if (/Web0S|webOS|NetCast|Tizen|VIDAA/i.test(navigator.userAgent)) document.documentElement.className = 'sans-android'</script>
 <link rel="icon" href="../icone.svg" type="image/svg+xml">
 <link rel="preload" href="../figtree-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
@@ -33,9 +35,18 @@
   <section class="page haut">
     <h1>La télé turque, sur une seule télécommande.</h1>
     <div class="droite">
-      <p>191 chaînes turques, 254 films et 86 séries. Et 124 chaînes en français, allemand et anglais. Écrit en grand, facile à utiliser. Gratuit, sans compte.</p>
-      <a class="bouton" id="dl" href="../asena-tv-2.4.2.apk" download data-goatcounter-click="telechargement" data-goatcounter-title="Téléchargement de l'app">Télécharger</a>
-      <small>Version 2.4.2, 7 Mo. Pour Android TV et Google TV.<br><a href="#uyari">Pourquoi Android affiche un avertissement ?</a></small>
+      <div>
+        <p>191 chaînes turques, 254 films et 86 séries. Et 124 chaînes en français, allemand et anglais. Écrit en grand, facile à utiliser. Gratuit, sans compte.</p>
+        <p class="ou"><b>S&#x27;installe sur Android TV, Google TV et les téléphones Android.</b> Sur une télé LG ou Samsung, il faut ajouter une box Google TV.</p>
+      </div>
+      <div class="prendre">
+      <a class="bouton" id="dl" href="../asena-tv-2.4.3.apk" download data-goatcounter-click="telechargement" data-goatcounter-title="Téléchargement de l'app">Télécharger</a>
+      <small>Version 2.4.3, 7 Mo<br><a href="#uyari">Pourquoi Android affiche un avertissement ?</a></small>
+      </div>
+      <div class="pas-ici">
+        <h2>Impossible sur cette télé</h2>
+        <p>Les télés LG et Samsung n&#x27;ont pas Android. Branchez une box ou une clé Google TV en HDMI, puis ouvrez ce site dessus. Une clé USB n&#x27;y changera rien.</p>
+      </div>
     </div>
   </section>
 

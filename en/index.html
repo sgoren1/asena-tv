@@ -19,6 +19,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E0F12">
 <meta name="color-scheme" content="dark">
+<!-- Télés sans Android (LG, Samsung, Hisense) : l'app ne peut pas s'y installer, autant le dire tout de suite. -->
+<script>if (/Web0S|webOS|NetCast|Tizen|VIDAA/i.test(navigator.userAgent)) document.documentElement.className = 'sans-android'</script>
 <link rel="icon" href="../icone.svg" type="image/svg+xml">
 <link rel="preload" href="../figtree-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
@@ -33,9 +35,18 @@
   <section class="page haut">
     <h1>Turkish TV, on one remote.</h1>
     <div class="droite">
-      <p>191 Turkish channels, 254 films and 86 series. Plus 124 channels in French, German and English. Large text, simple keys. Free, no account.</p>
-      <a class="bouton" id="dl" href="../asena-tv-2.4.2.apk" download data-goatcounter-click="telechargement" data-goatcounter-title="Téléchargement de l'app">Download</a>
-      <small>Version 2.4.2, 7 MB. For Android TV and Google TV.<br><a href="#uyari">Why does Android show a warning?</a></small>
+      <div>
+        <p>191 Turkish channels, 254 films and 86 series. Plus 124 channels in French, German and English. Large text, simple keys. Free, no account.</p>
+        <p class="ou"><b>Installs on Android TV, Google TV and Android phones.</b> An LG or Samsung TV also needs a Google TV box.</p>
+      </div>
+      <div class="prendre">
+      <a class="bouton" id="dl" href="../asena-tv-2.4.3.apk" download data-goatcounter-click="telechargement" data-goatcounter-title="Téléchargement de l'app">Download</a>
+      <small>Version 2.4.3, 7 MB<br><a href="#uyari">Why does Android show a warning?</a></small>
+      </div>
+      <div class="pas-ici">
+        <h2>It can&#x27;t be installed on this TV</h2>
+        <p>LG and Samsung TVs don&#x27;t run Android. Plug a Google TV box or stick into an HDMI port, then open this site on it. A USB stick won&#x27;t help.</p>
+      </div>
     </div>
   </section>
 

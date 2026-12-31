@@ -19,6 +19,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E0F12">
 <meta name="color-scheme" content="dark">
+<!-- Télés sans Android (LG, Samsung, Hisense) : l'app ne peut pas s'y installer, autant le dire tout de suite. -->
+<script>if (/Web0S|webOS|NetCast|Tizen|VIDAA/i.test(navigator.userAgent)) document.documentElement.className = 'sans-android'</script>
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="preload" href="figtree-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -33,9 +35,18 @@
   <section class="page haut">
     <h1>Türk televizyonu, tek kumandada.</h1>
     <div class="droite">
-      <p>191 Türk kanalı, 254 film ve 86 dizi. Fransızca, Almanca ve İngilizce 124 kanal daha. Büyük yazılar, kolay tuşlar. Ücretsiz, üyelik yok.</p>
-      <a class="bouton" id="dl" href="asena-tv-2.4.2.apk" download data-goatcounter-click="telechargement" data-goatcounter-title="Téléchargement de l'app">İndir</a>
-      <small>Sürüm 2.4.2, 7 MB. Android TV ve Google TV için.<br><a href="#uyari">Android neden uyarı gösteriyor?</a></small>
+      <div>
+        <p>191 Türk kanalı, 254 film ve 86 dizi. Fransızca, Almanca ve İngilizce 124 kanal daha. Büyük yazılar, kolay tuşlar. Ücretsiz, üyelik yok.</p>
+        <p class="ou"><b>Android TV, Google TV ve Android telefonlara kurulur.</b> LG veya Samsung televizyona ayrıca bir Google TV kutusu gerekir.</p>
+      </div>
+      <div class="prendre">
+      <a class="bouton" id="dl" href="asena-tv-2.4.3.apk" download data-goatcounter-click="telechargement" data-goatcounter-title="Téléchargement de l'app">İndir</a>
+      <small>Sürüm 2.4.3, 7 MB<br><a href="#uyari">Android neden uyarı gösteriyor?</a></small>
+      </div>
+      <div class="pas-ici">
+        <h2>Bu televizyona kurulamaz</h2>
+        <p>LG ve Samsung televizyonlarda Android yoktur. HDMI girişine bir Google TV kutusu veya çubuğu takın, sonra bu siteyi onun üzerinden açın. USB bellek işe yaramaz.</p>
+      </div>
     </div>
   </section>
 
