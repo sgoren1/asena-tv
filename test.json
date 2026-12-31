@@ -25,7 +25,7 @@
 "trthaber": [{"h": "https://tv-trthaber.medya.trt.com.tr/master.m3u8"}, {"r": "@trthaber", "v": "wQyRme4Sans", "c": "UCBgTP2LOFVPmq15W-RH-WXA"}],
 "cnnturk": [{"r": "@cnnturk", "v": "Pl0k8DHWKV8", "c": "UCV6zcRug6Hqp1UX_FdyUeBg"}],
 "ntv": [{"h": "https://dogus.daioncdn.net/ntv/ntv.m3u8?app=ntv_web"}, {"r": "@ntv", "v": "pqq5c6k70kk", "c": "UC9TDTjbOjFB9jADmPhSAPsw"}],
-"haberturk": [{"r": "@haberturktv", "v": "33VpGKrfbxI", "c": "UCn6dNfiRE_Xunu7iMyvD7AA"}, {"h": "https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/haberturktv/haberturktv.m3u8"}, {"h": "https://tv.ensonhaber.com/haberturk/haberturk.m3u8"}],
+"haberturk": [{"r": "@haberturktv", "v": "LKrcsLN1-n0", "c": "UCn6dNfiRE_Xunu7iMyvD7AA"}, {"h": "https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/haberturktv/haberturktv.m3u8"}, {"h": "https://tv.ensonhaber.com/haberturk/haberturk.m3u8"}],
 "ahaber": [{"r": "@ahaber", "v": "E0EscBnbq2A", "c": "UCKQhfw-lzz0uKnE1fY1PsAA"}, {"h": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/ahaber/ahaber.m3u8"}],
 "haberglobal": [{"r": "@haberglobal", "v": "EqoCJ8BPxtE", "c": "UCtc-a9ZUIg0_5HpsPxEO7Qg"}, {"h": "https://tv.ensonhaber.com/haberglobal/haberglobal.m3u8"}],
 "sozcu": [{"r": "@sozcutelevizyonu", "v": "rTBYxGP8bMM", "c": "UCOulx_rep5O4i9y6AyDqVvw"}],
